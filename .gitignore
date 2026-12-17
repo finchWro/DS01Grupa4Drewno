@@ -8,3 +8,5 @@ DS01Grupa4Drewno.code-workspace
 *.xlsx
 doc/*.pdf
 
+.DS_Store
+*.csv
