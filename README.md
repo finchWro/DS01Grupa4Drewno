@@ -73,3 +73,15 @@ DS01Grupa4Drewno/
 - **Dane wejściowe:** przed uruchomieniem umieść lokalne pliki źródłowe `.xlsx` w katalogu `dane/raw/` (lub wskaż główny plik przez zmienną środowiskową `DREWNO_XLSX_WADY`) — notatnik oraz `src/export_csv_60.py` wykrywają plik automatycznie.
 - **Lokalnie (VS Code / Jupyter):** korzystaj ze środowiska wirtualnego `.venv/` lub zarejestrowanego jądra Jupyter `Python (.venv DS01Grupa4Drewno)` wskazującego na `.venv/bin/python`.
 - **Google Colab:** w przypadku uruchamiania notatnika w środowisku Colab pliki z katalogu `dane/` należy udostępnić bezpośrednio po stronie sesji Colab (np. w `/content` lub na Google Drive), ponieważ zdalne jądro Colab nie ma bezpośredniego dostępu do lokalnych ścieżek na maszynie SSH.
+
+---
+
+## Notebooki pomocnicze: scalanie danych i model alternatywny
+
+Uruchamiane z katalogu głównego projektu, w kolejności z tabeli. Pliki wynikowe trafiają do `dane/raw/`, obok pliku wejściowego.
+
+| notebook | funkcja | wejście | wyjście |
+|---|---|---|---|
+| `merger.ipynb` | scala wszystkie arkusze pliku Excel w jedną tabelę (kolumny dopasowane po nazwie) | `dane/raw/ANALIZY wad drewna-calosc_2.xlsx` | `…_MERGED.csv` |
+| `scalanie_wierszy.ipynb` | łączy wiersze jednej sztuki w jeden wiersz, nadaje `id_sztuki` (np. `KAL-014-508`), ujednolica jednostki (średnica w cm) | `…_MERGED.csv` | `…_MERGED_SZTUKI.csv` (wiersz = sztuka), `…_MERGED_WADY.csv` (wiersz = pojedyncza wada) |
+| `las_losowy.ipynb` | las losowy przewidujący klasę jakościową na placu; kodowanie wad `odcinek__kod`, walidacja grupowa po dłużycach, zbiór odłożony, ważność cech i wykresy wyników | `…_MERGED_SZTUKI.csv` | wyniki i wykresy w notebooku (bez plików) |
